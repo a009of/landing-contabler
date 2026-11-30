@@ -692,11 +692,11 @@ body.dark-mode {
         font-size: 15px;
     }
 
-        /* Ajustes del footer en celular */
+    /* Footer en celular */
     #contacto {
         width: 94%;
+        padding: 30px 6% 20px;
         margin: 24px auto 20px;
-        padding: 32px 6% 20px;
     }
 
     .footer-contenedor {
@@ -707,7 +707,7 @@ body.dark-mode {
 
     .footer-marca img {
         width: 100%;
-        max-width: 250px;
+        max-width: 230px;
     }
 
     .footer-info {
@@ -715,17 +715,18 @@ body.dark-mode {
         gap: 20px;
     }
 
-    .footer-bloque h3 {
-        font-size: 20px;
-    }
-
-    .footer-bloque p {
-        font-size: 15px;
-        line-height: 1.5;
-    }
-
     .footer-derechos {
         padding-top: 16px;
         font-size: 12px;
+    }
+
+        .notificacion {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        z-index: 9999;
+        max-width: none;
+        text-align: center;
     }
 }
