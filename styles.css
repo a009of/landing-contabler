@@ -14,6 +14,13 @@ body {
 .site-header {
     width: 100%;
     background-color: #F5F5F5;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-header.scrolled {
+    box-shadow: 0 4px 12px rgba(3, 40, 82, 0.4);
 }
 
 
@@ -40,7 +47,6 @@ body {
     opacity: 0.92;
     transition: opacity 0.2s ease;
     margin-right: 30px;
-    
 }
 
 .topbar-link:hover,
@@ -55,7 +61,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 26px 8%;
+    padding: 5px 8%;
     background-color: #F5F5F5;
     border-bottom: 1px solid #d6dee7;
     width: 90%;
@@ -116,7 +122,6 @@ body {
     margin-left: 12px;
 }
 
-/* Botón principal (Registrarse) */
 .nav-button {
     width: 135px;
     height: 44px;
@@ -141,7 +146,6 @@ body {
     transform: translateY(-5px);
 }
 
-/* Botón secundario estilo contorno (Iniciar sesión) */
 .nav-button--outline {
     background-color: transparent;
     color: #1E5EA8;
@@ -153,6 +157,27 @@ body {
     color: #FFFFFF;
 }
 
+.theme-toggle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #1E5EA8;
+    background-color: #1E5EA8;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(20deg);
+    background-color: #032852;
+}
+
+
 #inicio {
     background-image: url("img/fondo-contabler.jpg");
     background-size: cover;
@@ -162,7 +187,6 @@ body {
     padding: 50px 5%;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid #d6dee7;
     width: 90%;
     margin: 40px auto 0;
 }
@@ -239,6 +263,7 @@ body {
     transform: translateX(-50%);
 }
 
+
 .lista-procesos {
     list-style: none;
     display: flex;
@@ -272,14 +297,6 @@ body {
     min-width: 28px;
 }
 
-.item-titulo {
-    font-family: 'Barlow', sans-serif;
-    font-size: 18px;
-    font-weight: 500;
-    color: #202B3C;
-    margin-bottom: 2px;
-}
-
 .info {
     display: flex;
     flex-direction: column;
@@ -290,10 +307,10 @@ body {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 20px;
     font-weight: 500;
-    color:#1E5EA8;
+    color: #1E5EA8;
 }
 
-.info span{
+.info span {
     font-size: 18px;
     color: #032852;
 }
@@ -314,7 +331,7 @@ body {
     line-height: 1.6;
 }
 
-#funciones{
+#funciones {
     padding: 90px 8%;
     background-color: #FFFFFF;
     width: 90%;
@@ -328,14 +345,14 @@ body {
     text-align: center;
 }
 
-.funciones-header h2{
+.funciones-header h2 {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
     font-size: 42px;
     color: #1E5EA8;
 }
 
-.funciones-header p{
+.funciones-header p {
     font-family: 'Barlow', sans-serif;
     font-size: 20px;
     line-height: 1.6;
@@ -354,7 +371,6 @@ body {
     padding: 24px 14px;
     border-bottom: 1px solid #d6dee7;
     transition: background-color 1s ease, padding-left 0.2s ease;
-
 }
 
 .fila:hover {
@@ -394,19 +410,12 @@ body {
 }
 
 .footer-marca img {
-    width: 300px;
+    width: 350px;
     height: auto;
     margin-bottom: 14px;
-    background-color: #ebf4ff;
+
     padding: 8px 12px;
     border-radius: 1px;
-}
-
-.footer-marca p {
-    font-size: 16px;
-    line-height: 1.5;
-    color: #dbe3ec;
-    max-width: 340px;
 }
 
 .footer-info {
@@ -427,7 +436,6 @@ body {
     font-size: 16px;
     line-height: 1.6;
     color: #dbe3ec;
-    
 }
 
 .footer-bloque a {
@@ -449,13 +457,122 @@ body {
     color: #98b3ce;
 }
 
-@media (max-width: 768px) {
-    .vision-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
+/* MODO OSCURO */
+body.dark-mode {
+    background-color: #121826;
+    color: #F5F5F5;
 }
 
+
+.dark-mode .site-header {
+    background-color: #121826;
+}
+
+.dark-mode .header-main {
+    background-color: #121826;
+    border-bottom-color: #121826;
+}
+
+
+.dark-mode .nav-link {
+    color: #F5F5F5;
+}
+
+.dark-mode .nav-link:hover,
+.dark-mode .nav-link:focus-visible {
+    color: #8dbcf0;
+}
+
+.dark-mode .nav-button--outline {
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+.dark-mode .nav-button--outline:hover {
+    background-color: #1E5EA8;
+    border-color: #1E5EA8;
+    color: #FFFFFF;
+}
+
+
+.dark-mode #vision {
+    background-color: #121826;
+    border-bottom-color: #344258;
+}
+
+.dark-mode .vision-grid::after {
+    background-color: #344258;
+}
+
+.dark-mode .item {
+    background-color: #253349;
+    border-color: #344258;
+    border-left-color: #5b8fc5;
+}
+
+.dark-mode .info span,
+.dark-mode .vision-texto p {
+    color: #E2E8F0;
+}
+
+
+.dark-mode .num,
+.dark-mode .info strong,
+.dark-mode .vision-texto h2,
+.dark-mode .funciones-header h2,
+.dark-mode .fila h3 {
+    color: #8dbcf0;
+}
+
+/* Sección de funciones. */
+.dark-mode #funciones {
+    background-color: #1b2638;
+}
+
+.dark-mode .funciones-header p {
+    color: #E2E8F0;
+}
+
+.dark-mode .funciones-filas,
+.dark-mode .fila {
+    border-color: #344258;
+}
+
+.dark-mode .fila p {
+    color: #CBD5E1;
+}
+
+.dark-mode .fila:hover {
+    background-color: #253349;
+}
+
+
+.dark-mode #contacto {
+    background-color: #121826;
+    color: #F5F5F5;
+}
+
+.notificacion {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    background-color: #3b5b8f;
+    color: white;
+    border-radius: 8px;
+
+    opacity: 0;
+    transform: translateX(120%);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+}
+
+.notificacion.mostrar {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/*Celular y pantallas angostas*/
 @media (max-width: 768px) {
     .topbar-nav {
         padding: 0 4%;
