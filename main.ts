@@ -45,7 +45,7 @@ const contacto = document.querySelector('a[href="#contacto"]');
 const vision = document.querySelector('a[href="#vision"]');
 const temaGuardado = localStorage.getItem("tema");
 
-let temporizador: ReturnType<typeof setTimeout>;
+let temporizador: ReturnType<typeof setTimeout> | undefined;
 
 function mostrarNotificacion(mensaje: string) {
     if (notificacion) {
@@ -64,13 +64,19 @@ function mostrarNotificacion(mensaje: string) {
     }
 }
 
-    if (modoOscuro){
-        if(temaGuardado === "dark"){
-        document.body.classList.add("dark-mode");
-    }
-    else{
-        document.body.classList.remove("dark-mode");
-    }
+if (modoOscuro) {
+    const oscuroActivo = temaGuardado === "dark";
+
+    document.body.classList.toggle("dark-mode", oscuroActivo);
+
+    modoOscuro.textContent = oscuroActivo ? "☀" : "☽";
+
+    modoOscuro.setAttribute(
+        "aria-label",
+        oscuroActivo ? "Activar modo claro" : "Activar modo oscuro"
+    );
+
+    modoOscuro.setAttribute("aria-pressed", String(oscuroActivo));
 }
 
 modoOscuro?.addEventListener("click", () =>{
@@ -79,15 +85,13 @@ modoOscuro?.addEventListener("click", () =>{
     const temaActivo = document.body.classList.toggle("dark-mode");
 
     if(temaActivo) {
-        modoOscuro.textContent = "Modo claro";
         localStorage.setItem("tema", "dark");
         mostrarNotificacion("Has activado el modo oscuro");
         modoOscuro.textContent = "☀"
-        modoOscuro.setAttribute("arial-label", "Activar modo claro");
+        modoOscuro.setAttribute("aria-label", "Activar modo claro");
    
     }
     else {
-        modoOscuro.textContent = "Modo oscuro";
         localStorage.setItem("tema", "light");
         mostrarNotificacion("Has activado el modo claro");
         modoOscuro.textContent = "☽"
